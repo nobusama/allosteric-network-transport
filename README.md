@@ -1,5 +1,9 @@
 # allosteric-network-transport
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25439032.svg)](https://doi.org/10.5281/zenodo.25439032)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.25498-b31b1b.svg)](https://arxiv.org/abs/2612.25498)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Graph Laplacian transport on residue networks inferred from a protein language
 model, with the structural and force-field networks they are compared against.
 
@@ -250,7 +254,21 @@ release provides.
 
 To cite the software itself, use the archived release:
 
-<!-- ZENODO -->
+```bibtex
+@software{Ota2026code,
+  author  = {Ota, Nobuyuki},
+  title   = {allosteric-network-transport: graph Laplacian transport on
+             residue networks inferred from a protein language model},
+  year    = {2026},
+  version = {v1.0.0},
+  doi     = {10.5281/zenodo.25439033},
+  url     = {https://doi.org/10.5281/zenodo.25439033}
+}
+```
+
+`10.5281/zenodo.25439033` is the archived `v1.0.0`, the version the paper's
+numbers were produced with, and is the one to cite for a calculation.
+`10.5281/zenodo.25439032` resolves to whichever release is newest.
 
 It revisits anisotropic thermal diffusion (Ota & Agard, *J. Mol. Biol.* **351**,
 345–354, 2005), which asked the same question with non-equilibrium molecular
