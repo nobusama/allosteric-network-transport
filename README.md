@@ -248,9 +248,16 @@ release provides.
 }
 ```
 
-The method revisits anisotropic thermal diffusion (Ota & Agard, *J. Mol. Biol.*
-**351**, 345–354, 2005), which followed the same question with non-equilibrium
-molecular dynamics.
+To cite the software itself, use the archived release:
+
+<!-- ZENODO -->
+
+It revisits anisotropic thermal diffusion (Ota & Agard, *J. Mol. Biol.* **351**,
+345–354, 2005), which asked the same question with non-equilibrium molecular
+dynamics. The approach here combines residue networks inferred from ESM-C with
+graph Laplacian theory to investigate the propagation of perturbations through
+proteins, providing a computational framework for studying allosteric
+communication from sequence alone.
 
 ## License
 

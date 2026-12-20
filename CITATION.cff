@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "allosteric-network-transport"
+abstract: >-
+  Graph Laplacian transport on residue networks inferred from a protein
+  language model, with the structural and force-field networks they are
+  compared against. Companion code for arXiv:2612.25498.
+type: software
+authors:
+  - family-names: Ota
+    given-names: Nobuyuki
+    orcid: "https://orcid.org/0009-0006-6570-9450"
+    affiliation: "Independent Researcher, Burlingame, CA, USA"
+license: MIT
+repository-code: "https://github.com/nobusama/allosteric-network-transport"
+version: "1.0.0"
+date-released: "2026-12-19"
+keywords:
+  - allostery
+  - protein language model
+  - graph Laplacian
+preferred-citation:
+  type: article
+  title: "Allosteric pathways revisited: conduction without a dominant path"
+  authors:
+    - family-names: Ota
+      given-names: Nobuyuki
+      orcid: "https://orcid.org/0009-0006-6570-9450"
+  year: 2026
+  doi: "10.48550/arXiv.2612.25498"
+  url: "https://arxiv.org/abs/2612.25498"
+  journal: "arXiv"

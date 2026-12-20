@@ -1,0 +1,32 @@
+{
+  "upload_type": "software",
+  "title": "allosteric-network-transport: graph Laplacian transport on residue networks inferred from a protein language model",
+  "description": "<p>Companion code for <em>Allosteric pathways revisited: conduction without a dominant path</em> (arXiv:2612.25498).</p><p>Builds a residue network from the substitution responses of a protein language model (ESM Cambrian), from structural contacts, or from force-field interaction energies, and solves transport on it as a graph Laplacian problem: the transient spread of a local perturbation, the stationary potential and the current through each residue, the effective resistance between two sites, and a decomposition of the stationary flow into routes. The language-model network needs only a sequence, so the calculation runs on a protein with no experimental structure, no alignment and no GPU.</p><p>Third-party depositions are not redistributed; data/README.md names each source.</p>",
+  "creators": [
+    {
+      "name": "Ota, Nobuyuki",
+      "affiliation": "Independent Researcher, Burlingame, CA, USA",
+      "orcid": "0009-0006-6570-9450"
+    }
+  ],
+  "license": {"id": "mit"},
+  "access_right": "open",
+  "keywords": [
+    "allostery",
+    "protein language model",
+    "ESM Cambrian",
+    "graph Laplacian",
+    "network analysis",
+    "protein dynamics",
+    "PDZ domain",
+    "computational biology"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2612.25498",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}
