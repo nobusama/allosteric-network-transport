@@ -1,0 +1,41 @@
+{
+  "config": {
+    "apc": true,
+    "exponent": 1.0,
+    "symmetrize": true,
+    "backbone_exclude": 2,
+    "backbone_weight": 0.0,
+    "readout": "phi",
+    "heat_time": 1.0,
+    "model": "esmc-300m",
+    "mask_layer": -1,
+    "mask_metric": "cosine"
+  },
+  "config_hash": "aba9abdff5653fcc",
+  "frozen_on": "2026-11-21",
+  "tuned_on": "not tuned: the search space below was never run, and the defaults written down first were used for every analysis",
+  "search_space": {
+    "apc": [
+      true,
+      false
+    ],
+    "exponent": [
+      1.0,
+      2.0
+    ],
+    "backbone_exclude": [
+      0,
+      2
+    ],
+    "backbone_weight": [
+      0.0,
+      0.1
+    ],
+    "readout": [
+      "phi",
+      "resistance"
+    ]
+  },
+  "git_commit": "7ee25e79d4503835620fa53f1ef53caa5e4b00de",
+  "note": "The frozen declaration. The contact threshold is deliberately not frozen: the sensitivity grid of 5.50/5.75/6.00/6.50/7.00 A is reported at every point. The readout is not fixed to one quantity either, so 'phi' here is only the dataclass default; the pass criteria are fixed to the conduit score, the node current normalised by its total minus the hubness field normalised by its total. Every analysis used esmc-300m; the 600M model was never run for any readout."
+}

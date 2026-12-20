@@ -1,0 +1,143 @@
+{
+  "generated": "2026-12-13",
+  "pdb": "data/pdb/1be9.pdb",
+  "pdb_sha256": "cde9bdd000843095",
+  "heavy_coords_sha256": "d286f8ba09e9fa65",
+  "heavy_atoms_added": 9,
+  "shared_heavy_structure": true,
+  "pH": 7.0,
+  "seed": 20261121,
+  "R": 200,
+  "cutoff": 6.0,
+  "backbone_exclude": 2,
+  "threshold": 0.003,
+  "n_edges": 267,
+  "states": {
+    "HID": {
+      "his_variants_requested": {
+        "372": "HID",
+        "317": "HID"
+      },
+      "modeller_assigned": {
+        "372": "HID",
+        "317": "HID"
+      },
+      "atoms": null,
+      "rho_total": 0.8720815992723809,
+      "arrival_order": [
+        327,
+        325,
+        341,
+        353,
+        347
+      ],
+      "arrival_times": {
+        "327": 0.0003742340381177449,
+        "325": 0.03955025494248078,
+        "341": 0.09284145445194744,
+        "347": 0.1532132496608459,
+        "353": 0.09478599776522384
+      },
+      "rho_electrostatic_only": 0.20519567041703085,
+      "B2a": {
+        "mean": 0.7651233560675037,
+        "sd": 0.11106867245087602,
+        "n": 200,
+        "p": 0.4925373134328358
+      },
+      "source_electrostatic_edges": {
+        "n": 110,
+        "median": 0.00947739951624153,
+        "max": 8.644584668337835
+      },
+      "W_sha256": "530f2e7bf7acfaab"
+    },
+    "HIE": {
+      "his_variants_requested": {
+        "372": "HIE",
+        "317": "HID"
+      },
+      "modeller_assigned": {
+        "372": "HIE",
+        "317": "HID"
+      },
+      "atoms": null,
+      "rho_total": 0.8720815992723809,
+      "arrival_order": [
+        327,
+        325,
+        341,
+        353,
+        347
+      ],
+      "arrival_times": {
+        "327": 0.00031486510399835463,
+        "325": 0.03590366513493693,
+        "341": 0.07651048064273172,
+        "347": 0.12980108406066238,
+        "353": 0.080301966644088
+      },
+      "rho_electrostatic_only": 0.20519567041703085,
+      "B2a": {
+        "mean": 0.7535810996065457,
+        "sd": 0.13672773560697374,
+        "n": 200,
+        "p": 0.4925373134328358
+      },
+      "source_electrostatic_edges": {
+        "n": 110,
+        "median": 0.008652731367267841,
+        "max": 4.409050785019949
+      },
+      "W_sha256": "e25f54f20d2e6803"
+    },
+    "HIP": {
+      "his_variants_requested": {
+        "372": "HIP",
+        "317": "HID"
+      },
+      "modeller_assigned": {
+        "372": "HIP",
+        "317": "HID"
+      },
+      "atoms": null,
+      "rho_total": 0.8720815992723809,
+      "arrival_order": [
+        327,
+        325,
+        341,
+        353,
+        347
+      ],
+      "arrival_times": {
+        "327": 0.00026953033551227516,
+        "325": 0.041797979517915314,
+        "341": 0.10733903570452122,
+        "347": 0.17775116389084028,
+        "353": 0.11541587977407138
+      },
+      "rho_electrostatic_only": 0.20519567041703085,
+      "B2a": {
+        "mean": 0.7489641970221627,
+        "sd": 0.100916849565946,
+        "n": 200,
+        "p": 0.40298507462686567
+      },
+      "source_electrostatic_edges": {
+        "n": 110,
+        "median": 0.07306632700491536,
+        "max": 14.122813192947014
+      },
+      "W_sha256": "dd82b40ad68718c2"
+    },
+    "comparison": {
+      "base": "HIE",
+      "state": "HIP",
+      "median_source_electrostatic_ratio": 8.444307803350487,
+      "rho_edge_weights_total_W": 0.9668525041453248,
+      "rho_source_row_electrostatic": 0.7406487388138764,
+      "rho_source_row_total": 0.39285714285714296,
+      "n_source_electrostatic_edges": 110
+    }
+  }
+}

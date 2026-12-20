@@ -1,0 +1,208 @@
+# allosteric-network-transport
+
+Graph Laplacian transport on residue couplings inferred from a protein language
+model, with the structural and force-field networks it is compared against.
+
+This is the companion code for
+
+> Nobuyuki Ota, *Allosteric pathways revisited: conduction without a dominant
+> path*, [arXiv:2612.25498](https://arxiv.org/abs/2612.25498)
+> ([doi:10.48550/arXiv.2612.25498](https://doi.org/10.48550/arXiv.2612.25498))
+
+and it does two things. It builds a residue network, from a protein language
+model, from structural contacts, or from force-field interaction energies, and
+it solves transport on that network: the transient spread `exp(-tL)`, the
+stationary potential `L+b`, the current on each edge and in each residue, the
+effective resistance between two sites, and a decomposition of the flow into
+routes.
+
+The network read from a language model needs only a sequence, so the
+calculation can be run on a protein with no experimental structure. `quickstart.py`
+does exactly that.
+
+## Quickstart: your own protein, from its sequence
+
+```bash
+python quickstart.py --fasta my_protein.fasta --source 42
+python quickstart.py --sequence MKVLYAGHRTPIDEQNSWF --source 4 --targets 10,17
+```
+
+The FASTA file is your own and holds one sequence; a sequence given on the
+command line is the one-letter sequence itself, with nothing standing in for
+the rest of it.
+
+`--source` is where the perturbation is injected and `--targets`, if you give
+any, are where the flow is decomposed into routes. Both are **1-based positions
+in the sequence you supply**, not PDB residue numbers. `--offset` prints the
+output in a structure's numbering instead: the PDZ3 construct used in the paper
+begins at residue 301, so `--offset 300` reports position 72 as His372. Several
+positions may be passed to either, comma separated, and a position may not be
+repeated.
+
+What is written to `out/`:
+
+| file | contents |
+|---|---|
+| `transport.tsv` | per residue: arrival time, stationary potential `phi`, node current `I_m` |
+| `routes.tsv` | source-to-target routes and the share of the current each carries (only with `--targets`) |
+
+`transport.tsv` is always computed against the uniform reference, so its `phi`
+and `I_m` are the field of the source against every residue at once, whatever
+`--targets` says. Only `routes.tsv` and the transmission `1/R` use the targets
+as the sink.
+
+The run also prints the residues reached first, the residues the stationary flow
+passes through most, and, with `--targets`, the transmission `1/R` from the
+source set to the target set. Shares are fractions of the current injected at
+the source. A route can pass through one target and end at another. Each
+target absorbs its prescribed share. Extraction can stop early at the
+minimum flow per route or the maximum number of routes. The output reports
+the fraction of injected current covered by the extracted routes.
+
+A target with no path to the source has infinite resistance and no route. That
+case is named in the output and the target is dropped from the decomposition,
+and the remaining targets share the withdrawal equally. If the remaining
+injection and withdrawal do not balance in every connected component,
+the command exits with an error after writing the uniform-reference
+table. It skips route extraction for that infeasible request.
+
+To check the installation against a published number, run the domain from the
+paper:
+
+```bash
+python quickstart.py --source 72 --offset 300 --targets 41 --sequence \
+  FLGEEDIPREPRRIVIHRGSTGLGFNIIGGEDGEGIFISFILAGGPADLSGELRKGDQILSVNGVDLRNASHEQAAIALKNAGQTVTIIAQYKPEEYSRFEANSRVNSSGRIVTN
+```
+
+The widest route from His372 to Ile341 should carry 16.2% of the current, the
+five widest 40.0%, and half the flow should need nine routes. Those are the
+values in Fig 6 of the paper, for the language-model network at 6.0 A.
+
+The network is built from one forward pass per single-residue substitution,
+`20L` of them, and one reference sequence per batch: for a 115-residue domain
+that is 2,300 substitutions and 2,444 sequences in 144 batches of 16. **No GPU is required.** On one laptop CPU the measured cost
+was 26 s at 40 residues, 55 s at 60 and 109 s at 84, which is superlinear in the
+length and extrapolates to roughly three minutes at 115; the first run also
+downloads the weights, which can take longer than the calculation itself. The
+result is cached under `cache/W`, keyed by the sequence, so a second run on the
+same protein is instant.
+
+### Three things to know before reading the output
+
+**The scores are substitution responses, not interaction energies.** They
+measure how the model's predictions change when a residue is substituted.
+Everything computed from them — potentials, currents, resistances — is a
+property of a weighted graph, and not a measurement of molecular energy flux.
+
+**Match the source to the perturbation you are asking about.** A perturbation
+a cell delivers, such as a ligand binding across an interface, is a set of
+residues, and for that question the whole interface goes to `--source`; a point
+mutation or a heated side chain is one residue, and for that question one
+residue is right. In the domain studied in the paper the agreement with
+measured coupling free energies held up for the ligand-contacting source and
+reversed for a single buried residue — but those two comparisons also used
+different graphs and different experiments, so they do not isolate the source,
+and nothing here says which choice will agree with experiment in another
+protein.
+
+**Expect a conducting region, not a pathway.** In the domain studied in the
+paper the arrival order depended more on which residues are connected than on
+the weights placed on those edges, and the stationary flow spread over a
+connected region: across the contact-threshold grid the largest single route
+carried 6.3–12.6% of it on the contact graph and 9.7–17.4% on the
+language-model graph, and half the flow needed 8 to 17 routes. How concentrated
+the flow is in another protein is not something this domain settles.
+
+### The one number inherited from the paper
+
+`--density` sets how many edges per residue are kept, and its default is
+`267/115`, the edge count of the PDZ3 contact graph at 6.0 Å divided by its
+length. That is a choice carried over from the paper, not a property of your
+protein. Vary it if you want to know whether a result depends on it; the paper
+reports the whole contact-threshold grid for the same reason.
+
+## Install
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -e ".[model,dev]"
+```
+
+The `model` extra pulls in `esm` and `torch`, which are needed only to build a
+network from a language model; `pip install -e .` alone is enough for the rest
+of the library. Tested with `esm` 3.5.0 and `torch` 2.15.0.
+
+Python 3.11 or newer. The ESM Cambrian weights used here (`esmc-300m`,
+`esmc-600m`) are **ungated**: no Hugging Face token and no Forge API key are
+needed, and they are fetched on first use. The Jacobian is built by finite
+differences rather than autograd, and in float32 — in bfloat16 the weakest
+long-range couplings round away.
+
+## What is in the repository
+
+| path | contents |
+|---|---|
+| `plmatd/` | the library: graph transport, the three network sources, null models, evaluation |
+| `analysis/` | one script per result in the paper; each prints the numbers it reports. Only the analyses the paper reports are here; the comments are still in Japanese |
+| `config/frozen.json` | the frozen configuration, hash `aba9abdff5653fcc` |
+| `tests/` | unit tests for the transport readouts, and regression tests for the disconnected-graph and multi-terminal cases (`pytest`) |
+| `figures/` | the figures of the paper, as `analysis/figures_p1.py` draws them |
+| `quickstart.py` | the entry point above |
+
+### The frozen configuration
+
+`config/frozen.json` holds the settings the paper's analyses were run with,
+frozen on 2026-11-21, before the main results were read. Most scripts read it
+through `plmatd.config.load_frozen`; a few build the same values as a `Config`
+literal instead, so the file records the settings rather than enforcing them.
+Three honest notes travel with it. The search space recorded in that file was **never run**: the
+defaults written down on the first day were used throughout, so no selection
+entered the configuration, but neither can it be claimed to be optimal. And the
+contact threshold is deliberately **not** frozen — an independent experimental
+dataset did not discriminate between candidate values, so the paper reports the
+whole grid, 5.50 / 5.75 / 6.00 / 6.50 / 7.00 Å, as a declared sensitivity axis.
+Figures that need a single value use 6.00 Å, which is a display choice. And the
+`readout` field is the dataclass default, not a decision: the paper reports
+several readouts, and the pass criteria are fixed to the conduit score.
+
+### Data are not redistributed
+
+The structures, deep mutational scans and double-mutant cycles the paper scores
+against are third-party depositions, and none of them are included here. The
+scripts under `analysis/` expect them under `data/`; the Methods section of the
+paper names every source with its accession or DOI. Until each item's terms have
+been checked, this release ships code only, with one exception: the force-field
+network of the domain in the paper, which is our own output, is included under
+`data/pdz3/energy/` with its own README, because preparing it needs OpenMM and
+PDBFixer and it is not reproducible bit for bit.
+
+Because of that, `quickstart.py` runs out of the box but the scripts under
+`analysis/` do not. `data/README.md` lists the depositions each one needs and
+where to get them, and the third-party data are not the only thing missing:
+these are the working scripts of the study rather than a pipeline, so several
+also expect a cached Jacobian under `cache/J`, a particular device, or an
+intermediate file written by an earlier run. One of them, the null-model
+summary Fig 4 is drawn from, has no generator in this release at all. Each
+script prints the numbers it reports, and that record is what they are here
+for; re-running them end to end on another machine is not something this
+release provides.
+
+## Citation
+
+```bibtex
+@article{Ota2026,
+  author  = {Ota, Nobuyuki},
+  title   = {Allosteric pathways revisited: conduction without a dominant path},
+  journal = {arXiv},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2612.25498}
+}
+```
+
+The method revisits anisotropic thermal diffusion (Ota & Agard, *J. Mol. Biol.*
+**351**, 345–354, 2005), which followed the same question with non-equilibrium
+molecular dynamics.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,34 @@
+# macOS / editors
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+
+# Networks cached by sequence hash. Rebuilding them means re-running the model,
+# which is the slow step, so they are kept locally but not tracked.
+cache/
+
+# Written by quickstart.py and by the analysis scripts.
+out/
+
+# Third-party depositions: structures, deep mutational scans, double-mutant
+# cycles. Not redistributed here (see README); fetch them from the sources named
+# in the paper's Methods. data/README.md is tracked, its contents are not.
+data/*
+!data/README.md
+# Our own output, and not reproducible bit for bit; see its README.
+!data/pdz3/
+data/pdz3/*
+!data/pdz3/energy/
+data/pdz3/energy/*
+!data/pdz3/energy/energy_W_frozen.npz
+!data/pdz3/energy/his_protonation_W.npz
+!data/pdz3/energy/his_protonation.json
+!data/pdz3/energy/README.md
