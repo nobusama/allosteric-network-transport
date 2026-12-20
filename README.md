@@ -1,7 +1,7 @@
 # allosteric-network-transport
 
-Graph Laplacian transport on residue couplings inferred from a protein language
-model, with the structural and force-field networks it is compared against.
+Graph Laplacian transport on residue networks inferred from a protein language
+model, with the structural and force-field networks they are compared against.
 
 This is the companion code for
 
@@ -19,6 +19,16 @@ routes.
 The network read from a language model needs only a sequence, so the
 calculation can be run on a protein with no experimental structure. `quickstart.py`
 does exactly that.
+
+![Stationary current and the widest routes through PDZ3](figures/Fig6.png)
+
+*What the calculation produces, for the domain in the paper. **A**: the
+stationary current through each residue, from His372 towards Ile341. **B**: the
+five widest routes between them. The flow occupies a region rather than a line
+— the widest single route carries 16.2% of the current, the five widest 40.0%,
+and half of it needs nine routes. The network here is read from the language
+model alone; no structure entered the calculation, and the structure is drawn
+only to place the result.*
 
 ## Quickstart: your own protein, from its sequence
 
@@ -86,6 +96,45 @@ length and extrapolates to roughly three minutes at 115; the first run also
 downloads the weights, which can take longer than the calculation itself. The
 result is cached under `cache/W`, keyed by the sequence, so a second run on the
 same protein is instant.
+
+### What a run looks like
+
+```
+[config] frozen configuration aba9abdf
+[graph] 115 residues, 267 edges (2.32 per residue)
+
+Source: H372
+
+First 15 residues reached (dimensionless time lambda_2 t):
+       A376  0.001
+       N326  0.001
+       I336  0.001
+       ...
+
+Top 15 residues by node current I_m (where the stationary flow passes):
+       A376  I_m = 0.2041   phi = 0.02032
+       I328  I_m = 0.2014   phi = 0.01874
+       I327  I_m = 0.1943   phi = 0.0138
+       ...
+
+Flow from H372 to I341: transmission 1/R = 9.17
+95 routes were extracted; the widest carry:
+   1.  16.2%  H372 -> I327 -> I341
+   2.   7.8%  H372 -> D332 -> G329 -> I341
+   3.   7.4%  H372 -> I328 -> F337 -> I341
+   4.   4.7%  H372 -> N326 -> I338 -> I341
+   5.   4.0%  H372 -> A376 -> I327 -> I338 -> I341
+   half of the flow needs 9 route(s)
+   the 95 routes account for 99.9% of the current injected at the source
+
+wrote out/routes.tsv
+wrote out/transport.tsv
+```
+
+The three residues the stationary flow passes through most — A376, I328, I327 —
+are all among the six the perturbation reaches first, which is not something the
+calculation imposes: the arrival order comes from `exp(-tL)` and the currents
+from `L+b`, and the two are read from the same network but by different means.
 
 ### Three things to know before reading the output
 
