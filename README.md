@@ -277,6 +277,95 @@ graph Laplacian theory to investigate the propagation of perturbations through
 proteins, providing a computational framework for studying allosteric
 communication from sequence alone.
 
+## The post-hoc comparison on the distal-helix axis
+
+Six scripts added after the frozen analyses were complete. The paper reports the first five
+as exploratory; the sixth only aggregates the force-field graph. Each takes the contact
+threshold from `PLMATD_STRUCT`, one of `sc5.5`, `sc5.75`, `sc6.0`, `sc6.5`, `sc7.0`, and
+writes to standard output. The logs under `data/pdz3/` are those outputs, one block per
+threshold. Each log's header records **the commit of the code that produced it**, which is
+necessarily earlier than the commit that adds the log itself.
+
+| Script | What it computes | Log |
+|---|---|---|
+| `analysis/diag_alpha3_plmw.py` | Four graphs on the axis: stationary potential and node current against each measured binding term | `data/pdz3/alpha3_plmw/four_networks_grid_2026-12-25.log` |
+| `analysis/diag_alpha3_plmw_nulls.py` | Weight shuffling and degree-preserving rewiring, `PLMATD_R` draws, default 200. The rewiring is restricted to the pairs the graph itself is built on | `.../nulls_2026-12-25.log` |
+| `analysis/diag_alpha3_two_graphs.py` | Both potentials in one model, and a paired bootstrap of the difference, `PLMATD_B` draws, default 2000 | `.../two_graphs_2026-12-25.log` |
+| `analysis/diag_alpha3_exclusion.py` | Whether the sequence-neighbour exclusion on the contact graph changes the result, including injection renormalised over the connected source residues | `.../exclusion_sensitivity_2026-12-25.log` |
+| `analysis/diag_electrostatic_connectivity.py` | Why the unscreened electrostatic graph reaches nothing once its density is matched | `data/pdz3/energy/diag_connectivity_2026-12-25.log` |
+| `analysis/diag_forcefield_edge_stats.py` | The four descriptive figures quoted for the force-field graph | `data/pdz3/energy/diag_forcefield_edge_stats_2026-12-25.log` |
+
+`paper/S2_table.csv` is the eighty-cell table published with the paper, parsed from the
+first log. The nulls in the paper's table are the stationary potential's; the node
+current's are in `nulls_2026-12-25.log`.
+
+Randomisation draws from `default_rng([20261225, threshold, null_id])`, so adding an
+analysis, or changing the order they run in, does not move the numbers.
+
+## Running them
+
+**Three of the scripts read a cached Jacobian and raise `FileNotFoundError` if it is not
+there**: `diag_alpha3_plmw.py`, `diag_alpha3_plmw_nulls.py` and
+`diag_alpha3_two_graphs.py`. The other three use only the structure or the frozen
+force-field matrix.
+
+**The device name is part of the cache's filename**, so the name the cache is written under
+and the name the scripts look for have to agree. Set them once in the shell and use the
+same values for both steps:
+
+```sh
+pip install -e ".[model]"
+
+export PLMATD_MODEL=esmc-300m
+export PLMATD_DEVICE=auto          # or cuda, cpu, mps
+
+python analysis/esmc_jacobian_gate.py \
+  --model "$PLMATD_MODEL" \
+  --device "$PLMATD_DEVICE" \
+  --save-jacobian
+
+for c in 5.5 5.75 6.0 6.5 7.0; do
+  PLMATD_STRUCT=sc$c python analysis/diag_alpha3_plmw_nulls.py
+done
+```
+
+The defaults, if nothing is exported, are `esmc-300m` on `mps`, the environment the paper's
+numbers were computed in; a cache built with `--device auto` lands under `_auto.npz` and is
+not found unless `PLMATD_DEVICE=auto` is set as well. On CPU the Jacobian is $20L$ forward
+passes and takes correspondingly longer.
+
+In PowerShell:
+
+```powershell
+$env:PLMATD_MODEL  = "esmc-300m"
+$env:PLMATD_DEVICE = "cuda"
+
+python analysis/esmc_jacobian_gate.py `
+  --model $env:PLMATD_MODEL `
+  --device $env:PLMATD_DEVICE `
+  --save-jacobian
+
+foreach ($c in "5.5","5.75","6.0","6.5","7.0") {
+  $env:PLMATD_STRUCT = "sc$c"
+  python analysis/diag_alpha3_plmw_nulls.py
+}
+```
+
+`diag_electrostatic_connectivity.py` needs no cache but does need OpenMM and PDBFixer,
+which are the `energy` extra: `pip install -e ".[energy]"`. It rebuilds the force field
+itself, and hydrogen placement is not deterministic, so its own numbers move slightly
+between preparations; the ranges quoted in the paper are taken over the threshold grid, not
+over preparations. `diag_forcefield_edge_stats.py` avoids that by reading the frozen matrix.
+
+## Inputs
+
+| Input | Where it comes from | Tracked here |
+|---|---|---|
+| `data/pdb/1be9.pdb` | RCSB; see `data/README.md` | no |
+| `data/pdz3/hidalgo2026/Suppl_table_energies.xlsx` | the deposition recorded in `data/README.md`; reading it needs `openpyxl`, now a declared dependency | no |
+| `data/pdz3/energy/energy_W_frozen.npz` | shipped, because hydrogen placement is not deterministic | yes |
+| `cache/J/...npz` | built by the command above | no |
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

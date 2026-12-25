@@ -32,3 +32,10 @@ data/pdz3/energy/*
 !data/pdz3/energy/his_protonation_W.npz
 !data/pdz3/energy/his_protonation.json
 !data/pdz3/energy/README.md
+
+# Recorded outputs of the post-hoc comparison added in v1.1.0. The numbers the
+# paper quotes from them are read back against these files.
+!data/pdz3/energy/*.log
+!data/pdz3/alpha3_plmw/
+data/pdz3/alpha3_plmw/*
+!data/pdz3/alpha3_plmw/*.log

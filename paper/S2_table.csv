@@ -1,0 +1,81 @@
+threshold_A,measured_term,graph,readout,raw_spearman,r2_covariates,delta_r2,F,p_nested_F,n_residues
+5.50,dddg_delC,substitution response,stationary potential,-0.169,0.337,+0.043,2.75,0.105,46
+5.50,dddg_delC,substitution response,node current,+0.199,0.337,+0.012,0.74,0.393,46
+5.50,dddg_delC,mask-derived,stationary potential,-0.104,0.327,+0.007,0.39,0.533,46
+5.50,dddg_delC,mask-derived,node current,+0.166,0.327,+0.014,0.84,0.365,46
+5.50,dddg_delC,attention,stationary potential,+0.020,0.329,+0.000,0.02,0.877,46
+5.50,dddg_delC,attention,node current,+0.199,0.329,+0.006,0.35,0.559,46
+5.50,dddg_delC,contact,stationary potential,+0.248,0.331,+0.003,0.18,0.675,46
+5.50,dddg_delC,contact,node current,+0.525,0.331,+0.001,0.07,0.793,46
+5.50,ddg_NpdzC,substitution response,stationary potential,-0.173,0.621,+0.001,0.15,0.701,46
+5.50,ddg_NpdzC,substitution response,node current,+0.459,0.621,+0.008,0.84,0.366,46
+5.50,ddg_NpdzC,mask-derived,stationary potential,-0.083,0.630,+0.017,1.93,0.173,46
+5.50,ddg_NpdzC,mask-derived,node current,-0.031,0.630,+0.000,0.02,0.882,46
+5.50,ddg_NpdzC,attention,stationary potential,-0.125,0.627,+0.015,1.71,0.198,46
+5.50,ddg_NpdzC,attention,node current,+0.317,0.627,+0.002,0.25,0.62,46
+5.50,ddg_NpdzC,contact,stationary potential,+0.092,0.629,+0.022,2.58,0.116,46
+5.50,ddg_NpdzC,contact,node current,+0.624,0.629,+0.012,1.37,0.249,46
+5.75,dddg_delC,substitution response,stationary potential,-0.225,0.338,+0.067,4.50,0.0401,46
+5.75,dddg_delC,substitution response,node current,+0.106,0.338,+0.035,2.24,0.143,46
+5.75,dddg_delC,mask-derived,stationary potential,-0.150,0.327,+0.027,1.70,0.2,46
+5.75,dddg_delC,mask-derived,node current,+0.067,0.327,+0.004,0.25,0.621,46
+5.75,dddg_delC,attention,stationary potential,+0.026,0.327,+0.000,0.02,0.88,46
+5.75,dddg_delC,attention,node current,+0.167,0.327,+0.000,0.01,0.943,46
+5.75,dddg_delC,contact,stationary potential,+0.231,0.328,+0.003,0.16,0.693,46
+5.75,dddg_delC,contact,node current,+0.492,0.328,+0.000,0.01,0.919,46
+5.75,ddg_NpdzC,substitution response,stationary potential,-0.227,0.622,+0.000,0.00,0.967,46
+5.75,ddg_NpdzC,substitution response,node current,+0.387,0.622,+0.001,0.16,0.694,46
+5.75,ddg_NpdzC,mask-derived,stationary potential,-0.064,0.629,+0.010,1.11,0.299,46
+5.75,ddg_NpdzC,mask-derived,node current,-0.095,0.629,+0.000,0.03,0.857,46
+5.75,ddg_NpdzC,attention,stationary potential,-0.123,0.624,+0.015,1.63,0.209,46
+5.75,ddg_NpdzC,attention,node current,+0.312,0.624,+0.003,0.36,0.55,46
+5.75,ddg_NpdzC,contact,stationary potential,+0.063,0.637,+0.009,0.97,0.331,46
+5.75,ddg_NpdzC,contact,node current,+0.632,0.637,+0.004,0.47,0.496,46
+6.00,dddg_delC,substitution response,stationary potential,-0.257,0.334,+0.090,6.26,0.0165,46
+6.00,dddg_delC,substitution response,node current,+0.081,0.334,+0.059,3.86,0.0563,46
+6.00,dddg_delC,mask-derived,stationary potential,-0.196,0.327,+0.052,3.32,0.0761,46
+6.00,dddg_delC,mask-derived,node current,-0.044,0.327,+0.000,0.02,0.889,46
+6.00,dddg_delC,attention,stationary potential,+0.026,0.327,+0.001,0.03,0.855,46
+6.00,dddg_delC,attention,node current,+0.114,0.327,+0.005,0.27,0.605,46
+6.00,dddg_delC,contact,stationary potential,+0.290,0.329,+0.004,0.23,0.634,46
+6.00,dddg_delC,contact,node current,+0.491,0.329,+0.007,0.43,0.513,46
+6.00,ddg_NpdzC,substitution response,stationary potential,-0.257,0.627,+0.002,0.22,0.641,46
+6.00,ddg_NpdzC,substitution response,node current,+0.365,0.627,+0.000,0.02,0.897,46
+6.00,ddg_NpdzC,mask-derived,stationary potential,-0.100,0.629,+0.007,0.79,0.38,46
+6.00,ddg_NpdzC,mask-derived,node current,-0.173,0.629,+0.001,0.09,0.767,46
+6.00,ddg_NpdzC,attention,stationary potential,-0.122,0.628,+0.012,1.38,0.247,46
+6.00,ddg_NpdzC,attention,node current,+0.280,0.628,+0.004,0.38,0.539,46
+6.00,ddg_NpdzC,contact,stationary potential,+0.140,0.628,+0.026,3.05,0.0884,46
+6.00,ddg_NpdzC,contact,node current,+0.618,0.628,+0.007,0.73,0.399,46
+6.50,dddg_delC,substitution response,stationary potential,-0.263,0.332,+0.088,6.09,0.0179,46
+6.50,dddg_delC,substitution response,node current,+0.151,0.332,+0.037,2.32,0.135,46
+6.50,dddg_delC,mask-derived,stationary potential,-0.190,0.327,+0.040,2.53,0.119,46
+6.50,dddg_delC,mask-derived,node current,-0.026,0.327,+0.000,0.02,0.894,46
+6.50,dddg_delC,attention,stationary potential,+0.022,0.327,+0.000,0.03,0.871,46
+6.50,dddg_delC,attention,node current,+0.117,0.327,+0.004,0.26,0.616,46
+6.50,dddg_delC,contact,stationary potential,+0.220,0.332,+0.005,0.28,0.6,46
+6.50,dddg_delC,contact,node current,+0.443,0.332,+0.003,0.19,0.666,46
+6.50,ddg_NpdzC,substitution response,stationary potential,-0.273,0.630,+0.002,0.22,0.641,46
+6.50,ddg_NpdzC,substitution response,node current,+0.420,0.630,+0.003,0.28,0.597,46
+6.50,ddg_NpdzC,mask-derived,stationary potential,-0.112,0.630,+0.008,0.92,0.344,46
+6.50,ddg_NpdzC,mask-derived,node current,-0.199,0.630,+0.000,0.01,0.913,46
+6.50,ddg_NpdzC,attention,stationary potential,-0.122,0.644,+0.005,0.55,0.464,46
+6.50,ddg_NpdzC,attention,node current,+0.293,0.644,+0.006,0.71,0.406,46
+6.50,ddg_NpdzC,contact,stationary potential,+0.098,0.643,+0.002,0.25,0.617,46
+6.50,ddg_NpdzC,contact,node current,+0.560,0.643,+0.003,0.33,0.57,46
+7.00,dddg_delC,substitution response,stationary potential,-0.247,0.332,+0.077,5.24,0.0274,46
+7.00,dddg_delC,substitution response,node current,+0.230,0.332,+0.016,0.99,0.326,46
+7.00,dddg_delC,mask-derived,stationary potential,-0.165,0.327,+0.032,1.98,0.167,46
+7.00,dddg_delC,mask-derived,node current,+0.021,0.327,+0.000,0.01,0.904,46
+7.00,dddg_delC,attention,stationary potential,+0.026,0.328,+0.001,0.06,0.808,46
+7.00,dddg_delC,attention,node current,+0.145,0.328,+0.011,0.69,0.412,46
+7.00,dddg_delC,contact,stationary potential,+0.217,0.332,+0.001,0.06,0.803,46
+7.00,dddg_delC,contact,node current,+0.420,0.332,+0.007,0.44,0.513,46
+7.00,ddg_NpdzC,substitution response,stationary potential,-0.269,0.626,+0.001,0.08,0.78,46
+7.00,ddg_NpdzC,substitution response,node current,+0.453,0.626,+0.008,0.90,0.349,46
+7.00,ddg_NpdzC,mask-derived,stationary potential,-0.101,0.629,+0.009,0.95,0.335,46
+7.00,ddg_NpdzC,mask-derived,node current,-0.159,0.629,+0.000,0.02,0.896,46
+7.00,ddg_NpdzC,attention,stationary potential,-0.116,0.625,+0.010,1.10,0.301,46
+7.00,ddg_NpdzC,attention,node current,+0.315,0.625,+0.000,0.00,0.947,46
+7.00,ddg_NpdzC,contact,stationary potential,+0.075,0.658,+0.000,0.00,0.982,46
+7.00,ddg_NpdzC,contact,node current,+0.560,0.658,+0.011,1.29,0.263,46

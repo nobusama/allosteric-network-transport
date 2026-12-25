@@ -44,7 +44,11 @@ from plmatd.structure import (  # noqa: E402
 )
 from pdz3_structure_diffusion import residue_atoms, PDB  # noqa: E402
 
-MODEL, DEVICE = "esmc-300m", "mps"
+# DEVICE は Jacobian のキャッシュのファイル名に入るので、別の環境で作った
+# キャッシュを読めるように環境変数で上書きできる（2026-12-25）。
+# 既定は論文の計算を行った環境。モデルも重みも変わらないので数値の規約は変わらない。
+MODEL = os.environ.get("PLMATD_MODEL", "esmc-300m")
+DEVICE = os.environ.get("PLMATD_DEVICE", "mps")
 SOURCE, TARGET = 372, 341
 ATD_PATH = [372, 327, 325, 341]  # 公表経路
 
