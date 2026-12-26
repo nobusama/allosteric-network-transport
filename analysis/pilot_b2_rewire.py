@@ -70,7 +70,7 @@ from pilot_ladder_matched import excl  # noqa: E402
 from pilot_paths_three_ways import (  # noqa: E402
     CFG, DEVICE, MODEL, match_density, pdz3_sequence, structure_W, structure_label,
 )
-from pilot_b2_arrival import random_topology  # noqa: E402
+from pilot_b2_arrival import MIN_REACHED, random_topology  # noqa: E402
 from pilot_time_evolution import (  # noqa: E402
     ATD_ORDER, OFF_PATH, SOURCE, arrival_times,
 )
@@ -96,7 +96,8 @@ def readout(W: np.ndarray, si: int, idx: dict[int, int]) -> tuple[float, tuple, 
     pub = np.array([ATD_ORDER[r] for r in NAMED])
     ours = np.array([order[idx[r]] for r in NAMED])
     ok = np.isfinite(ours)
-    rho = spearmanr(pub[ok], ours[ok]).statistic if ok.sum() >= 3 else np.nan
+    rho = (spearmanr(pub[ok], ours[ok]).statistic
+           if ok.sum() >= MIN_REACHED else np.nan)
     return float(rho), tuple(ours), float(order[idx[OFF_PATH]])
 
 

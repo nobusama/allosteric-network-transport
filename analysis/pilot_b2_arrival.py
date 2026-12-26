@@ -36,6 +36,7 @@ n=5 の順位相関という弱点（§5.12）は変わらないので、結論�
 
 from __future__ import annotations
 
+import os
 import sys
 import time
 from pathlib import Path
@@ -62,6 +63,15 @@ from pilot_time_evolution import (  # noqa: E402
 )
 
 R = 200  # B2a の繰り返し数
+
+# Reference residues that must be reached before a correlation is computed
+# (made switchable 2026-12-26). The default of five is the convention the paper's
+# final tallies use. The stored logs were produced under the earlier rule of three;
+# set PLMATD_MIN_REACHED=3 to reproduce them. The difference is reported in Methods:
+# the edge-count-only null on the language-model graph moves from 0.055 to 0.047,
+# and the other nulls by less than 0.006. A correlation over three residues and one
+# over five are different quantities, so they are not mixed by default.
+MIN_REACHED = int(os.environ.get("PLMATD_MIN_REACHED", "5"))
 SEED = 20261120
 
 
@@ -82,7 +92,8 @@ def random_topology(W: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     return M + M.T
 
 
-def score(W: np.ndarray, si: int, idx: dict[int, int], thresh: float) -> tuple[float, float, int]:
+def score(W: np.ndarray, si: int, idx: dict[int, int], thresh: float,
+          min_reached: int | None = None) -> tuple[float, float, int]:
     """(ρ(ATD), 経路外 Y392 の到達順位, 到達した残基数)。"""
     ta = arrival_times(W, si, thresh)
     finite = np.isfinite(ta)
@@ -92,7 +103,10 @@ def score(W: np.ndarray, si: int, idx: dict[int, int], thresh: float) -> tuple[f
     pub = np.array([ATD_ORDER[r] for r in named])
     ours = np.array([order[idx[r]] for r in named])
     ok = np.isfinite(ours)
-    rho = spearmanr(pub[ok], ours[ok]).statistic if ok.sum() >= 3 else np.nan
+    if min_reached is None:
+        min_reached = MIN_REACHED
+    rho = (spearmanr(pub[ok], ours[ok]).statistic
+           if ok.sum() >= min_reached else np.nan)
     return float(rho), float(order[idx[OFF_PATH]]), int(finite.sum())
 
 

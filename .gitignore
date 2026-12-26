@@ -30,12 +30,30 @@ data/pdz3/*
 data/pdz3/energy/*
 !data/pdz3/energy/energy_W_frozen.npz
 !data/pdz3/energy/his_protonation_W.npz
+!data/pdz3/energy/forcefield_components_W.npz
 !data/pdz3/energy/his_protonation.json
 !data/pdz3/energy/README.md
 
 # Recorded outputs of the post-hoc comparison added in v1.1.0. The numbers the
 # paper quotes from them are read back against these files.
 !data/pdz3/energy/*.log
+
+# The preparation records the paper quotes ranges from: the twenty hydrogen
+# placements of rung 1, the arrival orders they gave, and the five preparations
+# whose shuffle tests are on record. Four of those matrices were never stored,
+# so these logs are the only surviving record of them.
+!data/pdz3/ladder/
+data/pdz3/ladder/*
+!data/pdz3/ladder/*.log
+!data/pdz3/ladder/README.md
+!data/pdz3/b2/
+data/pdz3/b2/*
+!data/pdz3/b2/*.log
+# The frozen null draws behind Fig 4 and S2 Fig. figures_p1.py reads the first of
+# these, and the second is the same draws restricted to those where all five
+# reference residues were reached, which is what the paper's tallies use.
+!data/pdz3/b2/fig4_stats.json
+!data/pdz3/b2/fig4_stats_5res.json
 !data/pdz3/alpha3_plmw/
 data/pdz3/alpha3_plmw/*
 !data/pdz3/alpha3_plmw/*.log

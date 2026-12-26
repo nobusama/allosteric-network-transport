@@ -47,8 +47,13 @@ else; using one hydrogen-placement route for all three makes protonation the
 only variable.
 
 The perturbation is large. Taking the residue to HIP moves the total charge from
--3 to -2 and multiplies the median weight of its own 112 electrostatic edges by
-about eight, enough to disturb the rank order of those edges to +0.75.
+-3 to -2 and multiplies the median weight of its own 110 electrostatic edges by
+about eight, enough to disturb the rank order of those edges to +0.74.
+
+(Corrected 2026-12-26: the figures above were measured with sequence neighbours
+excluded out to one position, while the frozen matrix and every comparison
+between rungs exclude two. Under the frozen condition the source has 110
+electrostatic edges, not 112, and the rank order is disturbed to +0.74.)
 
 The readout does not move. The correlation with the published arrival order is
 +0.87 in all three states, the electrostatic-only network gives +0.21 in all

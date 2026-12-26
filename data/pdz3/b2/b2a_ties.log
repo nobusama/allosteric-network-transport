@@ -1,0 +1,23 @@
+# B2a の経験分布の離散性（2026-11-23、側鎖 6.0 Å、R=200、seed 20261123）
+
+observed rho = +0.8721   edges = 267
+B2a 200 draws: mean +0.838  sd 0.086
+distinct values: 4
+   rho = +0.9747    29 draws
+   rho = +0.8721    95 draws
+   rho = +0.8208    18 draws
+   rho = +0.7182    58 draws
+
+>= observed : 124   > observed : 29   == observed : 95
+p (>=, +1 correction) = 0.622
+p (>,  +1 correction) = 0.149
+p (ties counted half) = 0.386
+
+energy W observed rho = +0.8721  mean +0.763 sd 0.126
+   rho = +0.8721  102 draws
+   rho = +0.7182    6 draws
+   rho = +0.6669   84 draws
+   rho = +0.5643    3 draws
+   rho = +0.3078    5 draws
+>= 102  > 0  == 102
+p(>=)=0.512  p(>)=0.005  p(mid)=0.259
